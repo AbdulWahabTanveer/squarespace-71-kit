@@ -2,12 +2,29 @@
 
 A small, documented kit for building and refreshing **Squarespace 7.1** sites properly: a custom web font loaded with `@font-face`, MailerLite forms styled to match the site, booking widgets (TidyCal, Calendly) that fit the layout, folder navigation, editable service cards, redirects that keep SEO, and structured data, with a launch checklist to finish on.
 
-It comes with **two demo sites** built from it. Both businesses are fictional, and each site says so in its announcement bar.
+It comes with **two demo sites** built from it. Both businesses are fictional, and each site says so in its footer and on its About and Contact pages.
 
 | Demo | What it shows | Live demo |
 |---|---|---|
-| **Northfold Studio**: a photographer moving into creative consulting | Service-led homepage refresh, a $297 consultation booked through **TidyCal**, free-guide and newsletter forms through **MailerLite**, seven galleries moved under *About* without changing their URLs, an external print store link, the **Aspekta** custom font, and 301 redirects for renamed pages | *link added at launch* |
+| **Northfold Studio**: a photographer moving into creative consulting | Service-led homepage refresh, a $297 consultation booked through **TidyCal**, free-guide and newsletter forms through **MailerLite**, seven galleries moved under *About* without changing their URLs, an external print store link, the **Aspekta** custom font, and 301 redirects for renamed pages | Built on a Squarespace trial, private for now: screenshots below |
 | **Kestrel Build & Renovation**: a contractor site that brings in quotes | Projects you can filter by type with no script (Blog categories), before-and-after galleries, a quote form that collects what an estimator needs, JSON-LD `GeneralContractor` data, and service pages built from one reusable layout | *link added at launch* |
+
+### Northfold Studio, built from the kit
+
+| | |
+|---|---|
+| ![Home page hero](docs/screenshots/northfold-home.jpg) | ![Free-guide form from MailerLite, in the site's font and colours](docs/screenshots/northfold-free-guide-form.jpg) |
+| Home: the service-led hero | Free guide: a MailerLite form with only its fields shown, so the page's own heading leads |
+| ![Services page with the TidyCal booking widget](docs/screenshots/northfold-services-booking.jpg) | ![Footer with an inline newsletter form and the demo notice](docs/screenshots/northfold-footer.jpg) |
+| Services: the consultation booked through TidyCal (a demo booking type with no payment) | Footer: the inline newsletter form on a dark background, and the demo notice |
+
+What's on the site:
+- **Home**: hero, services, about, sample testimonials (marked as samples), the free-guide form.
+- **Services**: the $297 / 60-minute consultation, an FAQ accordion, the four steps, photography packages, and the TidyCal booking widget.
+- **About** (a folder): the studio page and seven galleries. Each gallery kept its own short URL (`/weddings`, `/portraits`, and so on).
+- **Shop Prints**: a link that opens the print store in a new tab. On the demo it points to Pixieset's home page, standing in for the client's own store.
+- **Contact**: a trimmed Squarespace form.
+- **URL mappings**: `/investment`, `/pricing`, `/book` and `/booking` redirect 301 to `/services`.
 
 ## Why build it this way
 
@@ -52,4 +69,4 @@ test/                     node:test checks for the build, tokens, redirects and 
 
 ## Credits and licence
 
-Code and docs are MIT licensed, © Abdul Wahab Tanveer. The **Aspekta** typeface is © Ivo Dolenc, used under the SIL Open Font License 1.1 ([fonts/aspekta/OFL.txt](fonts/aspekta/OFL.txt)). Demo photography comes from Unsplash through Squarespace's image library and is credited on each site's Credits page. Squarespace, MailerLite, TidyCal and Pixieset are trademarks of their owners. This project isn't affiliated with any of them.
+Code and docs are MIT licensed, © Abdul Wahab Tanveer. The **Aspekta** typeface is © Ivo Dolenc, used under the SIL Open Font License 1.1 ([fonts/aspekta/OFL.txt](fonts/aspekta/OFL.txt)). Demo photography comes from the Squarespace template and its built-in Unsplash library. Squarespace, MailerLite, TidyCal and Pixieset are trademarks of their owners. This project isn't affiliated with any of them.
