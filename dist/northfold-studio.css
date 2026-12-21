@@ -12,10 +12,10 @@
  * metric-close so the layout barely shifts when Aspekta arrives.
  * Aspekta is (c) Ivo Dolenc, SIL Open Font License 1.1 (fonts/aspekta/OFL.txt).
  */
-@font-face { font-family: "Aspekta"; src: url("Aspekta-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Aspekta"; src: url("Aspekta-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Aspekta"; src: url("Aspekta-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Aspekta"; src: url("Aspekta-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("https://static1.squarespace.com/static/6b29687a35c82d02c3aa25c2/t/6b2968e183d2d877d37d3f9a/1797875937170/Aspekta-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("https://static1.squarespace.com/static/6b29687a35c82d02c3aa25c2/t/6b2968e10b594713c656e77b/1797875937169/Aspekta-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("https://static1.squarespace.com/static/6b29687a35c82d02c3aa25c2/t/6b2968e1c111bf023159c7ee/1797875937171/Aspekta-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("https://static1.squarespace.com/static/6b29687a35c82d02c3aa25c2/t/6b2968e1bd6b893059e69624/1797875937289/Aspekta-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   --font-brand: "Aspekta", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -47,7 +47,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
 /* ---- sites/northfold-studio/site.css ---- */
 /*
  * Northfold Studio: the full Custom CSS panel, in paste order.
- * Generated from the kit: build with `node scripts/build.mjs northfold-studio`, which joins
+ * Generated from the kit: build with "node scripts/build.mjs northfold-studio", which joins
  * this file's tokens with the shared css/ modules into dist/northfold-studio.css.
  */
 :root {
@@ -60,6 +60,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
   --brand-tint: #EFE5DB;
   --brand-line: #DED5CA;
   --brand-radius: 4px;
+  --brand-radius-lg: 8px;
 }
 
 /* Site-specific touches */
@@ -190,7 +191,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
 .user-items-list-simple .list-item {
   background: var(--brand-surface) !important;
   border: 1px solid var(--brand-line);
-  border-radius: calc(var(--brand-radius) * 2);
+  border-radius: var(--brand-radius-lg);
   overflow: hidden;
   transition: transform .18s ease, box-shadow .18s ease;
 }
@@ -268,14 +269,24 @@ p.sqsrte-small {
  *
  * Put each form's HTML embed (MailerLite > Forms > Embedded form > HTML code) in a Squarespace
  * Code Block, wrapped in <div class="ml-embed"> ... </div>. Add "ml-embed--inline" for the
- * one-line footer version (email + button side by side on wide screens).
+ * one-line footer version (email + button side by side on wide screens). Add
+ * "ml-embed--fields-only" when the page already shows the heading and description in its own
+ * text blocks, so the form's copy isn't repeated. Add "ml-embed--on-dark" in a dark section
+ * (a dark footer, say) so the heading and small print switch to light text.
  *
- * MailerLite ships its own <style> keyed on #mlb2-NNNNNN, so every rule here is scoped under
- * .ml-embed to win on specificity without fighting each property one by one.
+ * Why the selectors are long: MailerLite injects its own <style> with rules such as
+ *   #mlb2-NNNNNN.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody
+ *     .ml-form-embedSubmit button { background-color: #000 !important; }
+ * An ID plus !important beats any class-only rule, and MailerLite's style loads after Custom
+ * CSS, so it also wins ties. Each rule below therefore starts with
+ *   html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit)
+ * :is() takes the weight of its heaviest argument, so the never-used #ml-kit lends the rule
+ * one ID's weight while .ml-form-embedContainer does the matching; html body and .ml-embedded
+ * then put it ahead of MailerLite's rule. It works for any form ID, so no per-form edits.
  * Colours come from the site's tokens (--brand-*), set in each site's site.css.
  */
-.ml-embed .ml-form-embedContainer,
-.ml-embed .ml-form-embedWrapper {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit),
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper {
   width: 100% !important;
   max-width: 560px !important;
   margin: 0 !important;
@@ -284,52 +295,62 @@ p.sqsrte-small {
   box-shadow: none !important;
 }
 
-.ml-embed .ml-form-embedBody,
-.ml-embed .ml-form-successBody {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-align-center,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-align-default {
+  text-align: left !important;
+}
+
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody {
   padding: 0 !important;
 }
 
-.ml-embed .ml-form-embedContent h4,
-.ml-embed .ml-form-successContent h4 {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent h4,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4 {
   font-family: var(--font-brand) !important;
   font-size: 1.35rem !important;
   font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
   color: var(--brand-ink) !important;
   margin: 0 0 .4rem !important;
 }
 
-.ml-embed .ml-form-embedContent p,
-.ml-embed .ml-form-successContent p {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p {
   font-family: var(--font-brand) !important;
   color: var(--brand-muted) !important;
   font-size: 1rem !important;
   line-height: 1.55 !important;
+  text-align: left !important;
 }
 
-.ml-embed .ml-form-fieldRow input {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
   font-family: var(--font-brand) !important;
   font-size: 1rem !important;
+  line-height: 1.4 !important;
   color: var(--brand-ink) !important;
-  background: var(--brand-surface) !important;
+  background-color: var(--brand-surface) !important;
   border: 1px solid var(--brand-line) !important;
   border-radius: var(--brand-radius) !important;
   padding: .85rem 1rem !important;
   height: auto !important;
 }
 
-.ml-embed .ml-form-fieldRow input:focus {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:focus {
   outline: 2px solid var(--brand-accent) !important;
-  outline-offset: 2px;
+  outline-offset: 2px !important;
   border-color: var(--brand-accent) !important;
 }
 
-.ml-embed .ml-form-embedSubmit button.primary {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow button {
   font-family: var(--font-brand) !important;
   font-weight: 600 !important;
   font-size: 1rem !important;
-  letter-spacing: .01em;
+  letter-spacing: .01em !important;
   color: var(--brand-on-accent) !important;
-  background: var(--brand-accent) !important;
+  background-color: var(--brand-accent) !important;
   border: 0 !important;
   border-radius: var(--brand-radius) !important;
   padding: .9rem 1.4rem !important;
@@ -337,25 +358,52 @@ p.sqsrte-small {
   transition: filter .15s ease;
 }
 
-.ml-embed .ml-form-embedSubmit button.primary:hover { filter: brightness(.92); }
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow button:hover {
+  background-color: var(--brand-accent) !important;
+  filter: brightness(.92);
+}
 
 /* The privacy line MailerLite adds under the button. */
-.ml-embed .ml-form-embedPermissions p,
-.ml-embed .ml-form-checkboxRow label p {
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions p,
+html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p {
+  font-family: var(--font-brand) !important;
   font-size: .8rem !important;
   color: var(--brand-muted) !important;
 }
 
 /* Inline variant: email and button on one row from tablet width up. */
 @media (min-width: 768px) {
-  .ml-embed--inline .ml-block-form {
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-block-form {
     display: grid !important;
     grid-template-columns: 1fr auto;
     gap: .6rem;
     align-items: end;
   }
-  .ml-embed--inline .ml-form-formContent,
-  .ml-embed--inline .ml-form-embedSubmit { margin: 0 !important; }
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-formContent,
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedSubmit {
+    margin: 0 !important;
+  }
+  /* Field left, button right on the first row; reCAPTCHA (when MailerLite shows it) below both. */
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-formContent { grid-column: 1; grid-row: 1; }
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedSubmit { grid-column: 2; grid-row: 1; }
+  html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-recaptcha { grid-column-start: 1; grid-column-end: -1; }
+}
+
+/* Fields-only variant: hide the form's own heading and description (the page shows them). */
+html body .ml-embed--fields-only .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent {
+  display: none !important;
+}
+
+/* On-dark variant: light heading and copy for a dark section. Fields and button keep their colours. */
+html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent h4,
+html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4 {
+  color: var(--brand-surface) !important;
+}
+html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p,
+html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p,
+html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions p {
+  color: var(--brand-line) !important;
 }
 
 /* ---- embeds.css ---- */
@@ -366,7 +414,7 @@ p.sqsrte-small {
 .embed-frame {
   background: var(--brand-surface);
   border: 1px solid var(--brand-line);
-  border-radius: calc(var(--brand-radius) * 2);
+  border-radius: var(--brand-radius-lg);
   padding: clamp(.5rem, 2vw, 1.25rem);
 }
 

@@ -19,12 +19,17 @@ export function build(site) {
   const [fonts, ...rest] = modules[0] === 'fonts-aspekta' ? modules : [null, ...modules];
   const part = (m) => `/* ---- ${m}.css ---- */\n${readFileSync(join(root, 'css', `${m}.css`), 'utf8').trim()}\n`;
   // Order: fonts, then the site's tokens, then shared modules, which read the tokens.
-  return [
+  const out = [
     `/* ${site}: built by scripts/build.mjs from the squarespace-71-kit. Paste all of it into Design > Custom CSS. */`,
     fonts ? part(fonts) : '',
     `/* ---- sites/${site}/site.css ---- */\n${own.trim()}\n`,
     ...rest.map(part),
   ].filter(Boolean).join('\n');
+  // Uploaded font files get their Squarespace addresses from sites/<site>/font-urls.json, when present.
+  const urls = join(root, 'sites', site, 'font-urls.json');
+  return existsSync(urls)
+    ? Object.entries(JSON.parse(readFileSync(urls, 'utf8'))).reduce((css, [file, url]) => css.replaceAll(`url("${file}")`, `url("${url}")`), out)
+    : out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

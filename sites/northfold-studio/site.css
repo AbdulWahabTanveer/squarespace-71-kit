@@ -1,6 +1,6 @@
 /*
  * Northfold Studio: the full Custom CSS panel, in paste order.
- * Generated from the kit: build with `node scripts/build.mjs northfold-studio`, which joins
+ * Generated from the kit: build with "node scripts/build.mjs northfold-studio", which joins
  * this file's tokens with the shared css/ modules into dist/northfold-studio.css.
  */
 :root {
@@ -13,6 +13,7 @@
   --brand-tint: #EFE5DB;
   --brand-line: #DED5CA;
   --brand-radius: 4px;
+  --brand-radius-lg: 8px;
 }
 
 /* Site-specific touches */

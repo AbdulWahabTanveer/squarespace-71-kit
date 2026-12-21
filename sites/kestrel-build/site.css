@@ -1,6 +1,6 @@
 /*
  * Kestrel Build & Renovation: the full Custom CSS panel.
- * Build with `node scripts/build.mjs kestrel-build` (no custom font: this site uses Site Styles fonts).
+ * Build with "node scripts/build.mjs kestrel-build" (no custom font: this site uses Site Styles fonts).
  */
 :root {
   --font-brand: inherit; /* fonts come from Site Styles */
@@ -14,6 +14,7 @@
   --brand-tint: #FBF1E1;
   --brand-line: #E3E6E8;
   --brand-radius: 6px;
+  --brand-radius-lg: 12px;
 }
 
 /* Wordmark with an amber bar before it. */

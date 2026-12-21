@@ -2,7 +2,7 @@
 /* ---- sites/kestrel-build/site.css ---- */
 /*
  * Kestrel Build & Renovation: the full Custom CSS panel.
- * Build with `node scripts/build.mjs kestrel-build` (no custom font: this site uses Site Styles fonts).
+ * Build with "node scripts/build.mjs kestrel-build" (no custom font: this site uses Site Styles fonts).
  */
 :root {
   --font-brand: inherit; /* fonts come from Site Styles */
@@ -16,6 +16,7 @@
   --brand-tint: #FBF1E1;
   --brand-line: #E3E6E8;
   --brand-radius: 6px;
+  --brand-radius-lg: 12px;
 }
 
 /* Wordmark with an amber bar before it. */
@@ -177,7 +178,7 @@
 .user-items-list-simple .list-item {
   background: var(--brand-surface) !important;
   border: 1px solid var(--brand-line);
-  border-radius: calc(var(--brand-radius) * 2);
+  border-radius: var(--brand-radius-lg);
   overflow: hidden;
   transition: transform .18s ease, box-shadow .18s ease;
 }

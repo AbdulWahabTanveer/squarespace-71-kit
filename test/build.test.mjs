@@ -54,3 +54,23 @@ test('redirect rules are well formed', () => {
   assert.ok(lines.length > 0);
   for (const l of lines) assert.match(l, /^\/[\w\-/]+ -> \/[\w\-/]* 30[12]$/, l);
 });
+
+test('uploaded font addresses replace the bare file names', () => {
+  const css = build('northfold-studio');
+  assert.doesNotMatch(css, /url\("Aspekta-\d+\.woff2"\)/);
+  assert.equal((css.match(/url\("https:\/\/static1\.squarespace\.com\/[^"]+Aspekta-\d+\.woff2"\)/g) || []).length, 4);
+});
+
+test('no arithmetic on custom properties: Squarespace compiles Custom CSS with LESS, which rejects it', () => {
+  for (const site of Object.keys(SITES)) {
+    const css = build(site).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(css, /calc\([^)]*var\(/, `${site}: calc() over var() breaks the LESS compile`);
+  }
+});
+
+test('no slash in grid placement: Squarespace\'s LESS step divides it (1 / -1 becomes -1)', () => {
+  for (const site of Object.keys(SITES)) {
+    const css = build(site).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(css, /grid-(?:column|row|area)\s*:[^;}]*\//, `${site}: use grid-column-start/-end instead`);
+  }
+});
