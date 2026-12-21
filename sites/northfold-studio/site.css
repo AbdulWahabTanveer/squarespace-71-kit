@@ -1,0 +1,53 @@
+/*
+ * Northfold Studio: the full Custom CSS panel, in paste order.
+ * Generated from the kit: build with `node scripts/build.mjs northfold-studio`, which joins
+ * this file's tokens with the shared css/ modules into dist/northfold-studio.css.
+ */
+:root {
+  --brand-bg: #F4F0EA;
+  --brand-surface: #FBF9F6;
+  --brand-ink: #1F1D1A;
+  --brand-muted: #6B645C;
+  --brand-accent: #8A5A3C;
+  --brand-on-accent: #FFFFFF;
+  --brand-tint: #EFE5DB;
+  --brand-line: #DED5CA;
+  --brand-radius: 4px;
+}
+
+/* Site-specific touches */
+
+/* Text wordmark in the header: "NORTHFOLD" with STUDIO set smaller underneath. */
+.header-title-text a {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+}
+
+/* Hero: a soft gradient from the bottom keeps white text legible on any photo. */
+.page-section.has-background:first-of-type .section-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 16, 12, .55), rgba(20, 16, 12, 0) 60%);
+  pointer-events: none;
+}
+
+/* Testimonials: a hairline rule and generous quote marks. */
+.sqs-block-quote blockquote {
+  border-left: 1px solid var(--brand-line);
+  padding-left: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* The demo notice in the announcement bar stays readable and calm. */
+.sqs-announcement-bar {
+  background: var(--brand-ink) !important;
+}
+.sqs-announcement-bar-text-inner {
+  color: #F4F0EA !important;
+  font-size: .85rem !important;
+  letter-spacing: .02em;
+}

@@ -1,0 +1,74 @@
+/*
+ * Navigation for Squarespace 7.1: a calm dropdown for folders (e.g. the portfolio galleries
+ * moved under About), a highlighted "Book" call to action, and a mobile menu that matches.
+ *
+ * Structure is built in Pages, not in code: create a Folder named "About", drag the About page
+ * and each gallery into it, and add a Link item for external destinations (e.g. Shop Prints).
+ * The last item in the main navigation becomes the call-to-action button when it is a link to
+ * the booking page; Squarespace's own header button can do the same if the template has one.
+ */
+
+/* Desktop dropdown panel */
+.header-nav-folder-content {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+  padding: .5rem 0 !important;
+  min-width: 220px;
+}
+
+.header-nav-folder-item a {
+  display: block;
+  padding: .55rem 1.1rem !important;
+  color: var(--brand-ink) !important;
+  font-size: .95rem;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.header-nav-folder-item a:hover,
+.header-nav-folder-item--active a {
+  background: var(--brand-tint);
+  color: var(--brand-accent) !important;
+}
+
+/* Active top-level page: an underline, not a colour change, so it reads on any background. */
+.header-nav-item--active > a,
+.header-nav-item--active > .header-nav-folder-title {
+  background-image: none !important;
+  text-decoration: underline;
+  text-underline-offset: .45em;
+  text-decoration-thickness: 1px;
+}
+
+/* Keyboard users see where they are. */
+.header-nav-item a:focus-visible,
+.header-nav-folder-item a:focus-visible,
+.header-menu-nav-item a:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile menu */
+.header-menu {
+  background: var(--brand-bg) !important;
+}
+
+.header-menu-nav-item a {
+  font-size: 1.35rem !important;
+  padding: .5rem 0 !important;
+  color: var(--brand-ink) !important;
+}
+
+.header-menu-nav-folder-content .header-menu-nav-item a {
+  font-size: 1.1rem !important;
+}
+
+/* Header call-to-action button */
+.header-actions-action--cta .btn,
+.header-menu-cta .btn {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}

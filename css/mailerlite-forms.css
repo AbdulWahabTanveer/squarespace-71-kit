@@ -1,0 +1,94 @@
+/*
+ * MailerLite embedded forms, styled to the site instead of MailerLite's default card.
+ *
+ * Put each form's HTML embed (MailerLite > Forms > Embedded form > HTML code) in a Squarespace
+ * Code Block, wrapped in <div class="ml-embed"> ... </div>. Add "ml-embed--inline" for the
+ * one-line footer version (email + button side by side on wide screens).
+ *
+ * MailerLite ships its own <style> keyed on #mlb2-NNNNNN, so every rule here is scoped under
+ * .ml-embed to win on specificity without fighting each property one by one.
+ * Colours come from the site's tokens (--brand-*), set in each site's site.css.
+ */
+.ml-embed .ml-form-embedContainer,
+.ml-embed .ml-form-embedWrapper {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.ml-embed .ml-form-embedBody,
+.ml-embed .ml-form-successBody {
+  padding: 0 !important;
+}
+
+.ml-embed .ml-form-embedContent h4,
+.ml-embed .ml-form-successContent h4 {
+  font-family: var(--font-brand) !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  color: var(--brand-ink) !important;
+  margin: 0 0 .4rem !important;
+}
+
+.ml-embed .ml-form-embedContent p,
+.ml-embed .ml-form-successContent p {
+  font-family: var(--font-brand) !important;
+  color: var(--brand-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.55 !important;
+}
+
+.ml-embed .ml-form-fieldRow input {
+  font-family: var(--font-brand) !important;
+  font-size: 1rem !important;
+  color: var(--brand-ink) !important;
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  padding: .85rem 1rem !important;
+  height: auto !important;
+}
+
+.ml-embed .ml-form-fieldRow input:focus {
+  outline: 2px solid var(--brand-accent) !important;
+  outline-offset: 2px;
+  border-color: var(--brand-accent) !important;
+}
+
+.ml-embed .ml-form-embedSubmit button.primary {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  letter-spacing: .01em;
+  color: var(--brand-on-accent) !important;
+  background: var(--brand-accent) !important;
+  border: 0 !important;
+  border-radius: var(--brand-radius) !important;
+  padding: .9rem 1.4rem !important;
+  height: auto !important;
+  transition: filter .15s ease;
+}
+
+.ml-embed .ml-form-embedSubmit button.primary:hover { filter: brightness(.92); }
+
+/* The privacy line MailerLite adds under the button. */
+.ml-embed .ml-form-embedPermissions p,
+.ml-embed .ml-form-checkboxRow label p {
+  font-size: .8rem !important;
+  color: var(--brand-muted) !important;
+}
+
+/* Inline variant: email and button on one row from tablet width up. */
+@media (min-width: 768px) {
+  .ml-embed--inline .ml-block-form {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    gap: .6rem;
+    align-items: end;
+  }
+  .ml-embed--inline .ml-form-formContent,
+  .ml-embed--inline .ml-form-embedSubmit { margin: 0 !important; }
+}

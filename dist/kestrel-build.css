@@ -1,0 +1,250 @@
+/* kestrel-build: built by scripts/build.mjs from the squarespace-71-kit. Paste all of it into Design > Custom CSS. */
+/* ---- sites/kestrel-build/site.css ---- */
+/*
+ * Kestrel Build & Renovation: the full Custom CSS panel.
+ * Build with `node scripts/build.mjs kestrel-build` (no custom font: this site uses Site Styles fonts).
+ */
+:root {
+  --font-brand: inherit; /* fonts come from Site Styles */
+  --brand-bg: #F7F7F5;
+  --brand-surface: #FFFFFF;
+  --brand-ink: #15202B;
+  --brand-muted: #5B6B78;
+  --brand-accent: #E2A13B;
+  --brand-on-accent: #15202B;
+  --brand-link: #9A5B00;
+  --brand-tint: #FBF1E1;
+  --brand-line: #E3E6E8;
+  --brand-radius: 6px;
+}
+
+/* Wordmark with an amber bar before it. */
+.header-title-text a {
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+.header-title-text a::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: 1.1em;
+  margin-right: .45em;
+  vertical-align: -0.15em;
+  background: var(--brand-accent);
+  border-radius: 2px;
+}
+
+/* Body links: darker amber that passes contrast on light backgrounds. */
+.sqs-block-html a:not(.sqs-block-button-element) {
+  color: var(--brand-link) !important;
+  text-underline-offset: .2em;
+}
+
+/* Filter buttons above the projects: small outlined pills. */
+.sqs-block-button.sqs-button-element--tertiary,
+.sqs-button-element--tertiary {
+  background: transparent !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 999px !important;
+  padding: .55em 1.1em !important;
+  font-size: .9rem !important;
+}
+.sqs-button-element--tertiary:hover {
+  border-color: var(--brand-ink) !important;
+}
+
+/* Process steps are numbered in their titles ("01 Visit"), not with a CSS counter: List sections
+   can't be told apart in 7.1, so a counter would number the service cards too. */
+
+/* Before-and-after slideshows: captions on a solid strip, readable over any photo. */
+.sqs-gallery-block-slideshow .meta {
+  background: rgba(21, 32, 43, .85) !important;
+  color: #fff !important;
+}
+
+/* Form: roomy inputs and a clear required marker. */
+.form-wrapper .field-element {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  background: var(--brand-surface) !important;
+  padding: .85rem 1rem !important;
+}
+.form-wrapper .field-element:focus {
+  outline: 2px solid var(--brand-accent) !important;
+  outline-offset: 2px;
+}
+.form-wrapper .required { color: var(--brand-link) !important; }
+.form-wrapper .form-button-wrapper button {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 700 !important;
+}
+
+.sqs-announcement-bar { background: var(--brand-ink) !important; }
+.sqs-announcement-bar-text-inner { color: #fff !important; font-size: .85rem !important; }
+
+/* ---- navigation.css ---- */
+/*
+ * Navigation for Squarespace 7.1: a calm dropdown for folders (e.g. the portfolio galleries
+ * moved under About), a highlighted "Book" call to action, and a mobile menu that matches.
+ *
+ * Structure is built in Pages, not in code: create a Folder named "About", drag the About page
+ * and each gallery into it, and add a Link item for external destinations (e.g. Shop Prints).
+ * The last item in the main navigation becomes the call-to-action button when it is a link to
+ * the booking page; Squarespace's own header button can do the same if the template has one.
+ */
+
+/* Desktop dropdown panel */
+.header-nav-folder-content {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+  padding: .5rem 0 !important;
+  min-width: 220px;
+}
+
+.header-nav-folder-item a {
+  display: block;
+  padding: .55rem 1.1rem !important;
+  color: var(--brand-ink) !important;
+  font-size: .95rem;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.header-nav-folder-item a:hover,
+.header-nav-folder-item--active a {
+  background: var(--brand-tint);
+  color: var(--brand-accent) !important;
+}
+
+/* Active top-level page: an underline, not a colour change, so it reads on any background. */
+.header-nav-item--active > a,
+.header-nav-item--active > .header-nav-folder-title {
+  background-image: none !important;
+  text-decoration: underline;
+  text-underline-offset: .45em;
+  text-decoration-thickness: 1px;
+}
+
+/* Keyboard users see where they are. */
+.header-nav-item a:focus-visible,
+.header-nav-folder-item a:focus-visible,
+.header-menu-nav-item a:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile menu */
+.header-menu {
+  background: var(--brand-bg) !important;
+}
+
+.header-menu-nav-item a {
+  font-size: 1.35rem !important;
+  padding: .5rem 0 !important;
+  color: var(--brand-ink) !important;
+}
+
+.header-menu-nav-folder-content .header-menu-nav-item a {
+  font-size: 1.1rem !important;
+}
+
+/* Header call-to-action button */
+.header-actions-action--cta .btn,
+.header-menu-cta .btn {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* ---- cards-and-sections.css ---- */
+/*
+ * Service cards and section rhythm, built on Squarespace's own List section ("Cards" layout)
+ * so the owner edits titles, prices and buttons in the editor, never in code.
+ *
+ * 7.1 sections can't take a custom class, so the cards are targeted through the List section's
+ * own markup. Everything below applies to every List section on the site; scope it with the
+ * page's id selector (#collection-xxxx, visible in the page source) if one page needs a
+ * different look.
+ */
+
+/* Cards */
+.user-items-list-simple .list-item {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: calc(var(--brand-radius) * 2);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.user-items-list-simple .list-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
+}
+
+.user-items-list-simple .list-item-content {
+  padding: 1.5rem 1.5rem 1.75rem !important;
+}
+
+.user-items-list-simple .list-item-content__title {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink) !important;
+}
+
+/* Prices are written on their own line in the description, starting with the amount;
+   a <strong> around it in the editor (Ctrl/Cmd+B) turns it into the price tag. */
+.user-items-list-simple .list-item-content__description strong {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-accent);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.user-items-list-simple .list-item-content__button {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* Buttons site-wide follow the brand. */
+.sqs-button-element--primary {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+.sqs-button-element--secondary {
+  background: transparent !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-ink) !important;
+  border-radius: var(--brand-radius) !important;
+}
+
+/* Eyebrow labels: write a short line in a paragraph and format it as "Paragraph 3". */
+.sqsrte-small,
+p.sqsrte-small {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .78rem !important;
+  color: var(--brand-accent) !important;
+  font-weight: 600;
+}
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .user-items-list-simple .list-item { transition: none; }
+  .user-items-list-simple .list-item:hover { transform: none; }
+}

@@ -1,0 +1,53 @@
+# squarespace-71-kit
+
+A small, documented kit for building and refreshing **Squarespace 7.1** sites properly: a custom web font loaded with `@font-face`, MailerLite forms styled to match the site, booking widgets (TidyCal, Calendly) that fit the layout, folder navigation, editable service cards, redirects that keep SEO, and structured data, with a launch checklist to finish on.
+
+It comes with **two demo sites** built from it. Both businesses are fictional, and each site says so in its announcement bar.
+
+| Demo | What it shows | Live demo |
+|---|---|---|
+| **Northfold Studio**: a photographer moving into creative consulting | Service-led homepage refresh, a $297 consultation booked through **TidyCal**, free-guide and newsletter forms through **MailerLite**, seven galleries moved under *About* without changing their URLs, an external print store link, the **Aspekta** custom font, and 301 redirects for renamed pages | *link added at launch* |
+| **Kestrel Build & Renovation**: a contractor site that brings in quotes | Projects you can filter by type with no script (Blog categories), before-and-after galleries, a quote form that collects what an estimator needs, JSON-LD `GeneralContractor` data, and service pages built from one reusable layout | *link added at launch* |
+
+## Why build it this way
+
+- **The owner can still edit everything.** Prices, cards, testimonials and projects are native blocks with text in them. The CSS styles Squarespace's own markup instead of replacing blocks with custom HTML, so nothing breaks the first time the owner edits a page.
+- **One set of tokens per site.** Each site defines about ten `--brand-*` variables. The shared modules read only those, so a new site is a new token block, not a fork of the CSS.
+- **Integrations look like the site.** MailerLite and booking embeds are wrapped in a class and styled with scoped rules, instead of shipping with their default cards.
+- **SEO survives the refresh.** In 7.1, moving a page into a folder changes the navigation, not the page's URL. So galleries keep their rankings, and redirects are only written for pages that were really renamed.
+
+## Use it
+
+```sh
+npm test                 # checks the CSS builds cleanly, every token is defined, redirects are well formed
+npm run build            # writes dist/<site>.css: paste one file into Design > Custom CSS
+```
+
+For a new site:
+1. Copy `sites/northfold-studio/` to `sites/<your-site>/` and change the tokens in `site.css`.
+2. Add the site and the modules it needs to `SITES` in `scripts/build.mjs`.
+3. Build, then paste `dist/<your-site>.css` into **Design > Custom CSS**.
+4. For a custom font, upload the `.woff2` files under **Custom CSS > Manage custom files** and point each `url()` at them (steps in [css/fonts-aspekta.css](css/fonts-aspekta.css)).
+5. Add URL mappings from `redirects.txt` under **Settings > Developer tools > URL mappings**.
+6. Work through the [launch checklist](sites/northfold-studio/checklist.md).
+
+## What's in it
+
+```
+css/
+  fonts-aspekta.css       @font-face for an uploaded font, with fallbacks and font-display: swap
+  navigation.css          folder dropdowns, active state, focus outlines, mobile menu, header button
+  cards-and-sections.css  List-section cards with price tags, buttons, eyebrow labels
+  mailerlite-forms.css    MailerLite embedded forms, scoped and restyled (block and inline layouts)
+  embeds.css              iframe booking widgets sized for desktop and phone
+sites/
+  northfold-studio/       brief, page-by-page copy, site CSS, redirects, launch checklist
+  kestrel-build/          brief, page-by-page copy, site CSS, JSON-LD structured data
+fonts/aspekta/            Aspekta 400–700 (woff2) and its licence
+scripts/build.mjs         joins a site's tokens with the modules it uses into dist/<site>.css
+test/                     node:test checks for the build, tokens, redirects and structured data
+```
+
+## Credits and licence
+
+Code and docs are MIT licensed, © Abdul Wahab Tanveer. The **Aspekta** typeface is © Ivo Dolenc, used under the SIL Open Font License 1.1 ([fonts/aspekta/OFL.txt](fonts/aspekta/OFL.txt)). Demo photography comes from Unsplash through Squarespace's image library and is credited on each site's Credits page. Squarespace, MailerLite, TidyCal and Pixieset are trademarks of their owners. This project isn't affiliated with any of them.

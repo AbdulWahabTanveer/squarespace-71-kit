@@ -1,0 +1,29 @@
+/*
+ * Third-party embeds placed in Code Blocks: booking widgets (TidyCal, Calendly, Acuity)
+ * and anything else that arrives as an iframe. Wrap the embed in <div class="embed-frame">.
+ */
+.embed-frame {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-line);
+  border-radius: calc(var(--brand-radius) * 2);
+  padding: clamp(.5rem, 2vw, 1.25rem);
+}
+
+.embed-frame iframe {
+  display: block;
+  width: 100% !important;
+  min-height: 680px;
+  border: 0;
+  border-radius: var(--brand-radius);
+}
+
+@media (max-width: 767px) {
+  .embed-frame iframe { min-height: 820px; } /* booking calendars stack taller on phones */
+}
+
+/* A short line under a booking widget, e.g. timezone or cancellation note. */
+.embed-note {
+  margin-top: .75rem;
+  font-size: .85rem;
+  color: var(--brand-muted);
+}

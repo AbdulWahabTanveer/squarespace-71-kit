@@ -1,0 +1,27 @@
+<!--
+  Settings > Developer tools > Code injection > Header.
+  Structured data for a local contractor. Demo values: the business is fictional, so there is no
+  street address or phone number here. A real site adds "address", "telephone", "geo" and
+  "openingHoursSpecification", and checks the result in Google's Rich Results Test.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": "Kestrel Build & Renovation (demo)",
+  "description": "Demo site for a fictional renovation company: kitchens, bathrooms, extensions and whole-home renovations.",
+  "url": "https://kestrel-build-demo.squarespace.com/",
+  "areaServed": { "@type": "GeoCircle", "geoRadius": "48280" },
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Renovation services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kitchen renovation" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bathroom renovation" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "House extension" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Whole-home renovation" } }
+    ]
+  }
+}
+</script>

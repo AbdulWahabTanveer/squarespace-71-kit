@@ -1,0 +1,390 @@
+/* northfold-studio: built by scripts/build.mjs from the squarespace-71-kit. Paste all of it into Design > Custom CSS. */
+/* ---- fonts-aspekta.css ---- */
+/*
+ * Aspekta as a custom web font on Squarespace 7.1
+ *
+ * 1. Design > Custom CSS > Manage custom files: upload the four .woff2 files from fonts/aspekta/.
+ * 2. Paste this block at the top of Custom CSS.
+ * 3. Click into each url() below and pick the matching uploaded file: Squarespace swaps in
+ *    its own static URL (https://static1.squarespace.com/static/.../Aspekta-400.woff2).
+ *
+ * font-display: swap keeps text visible while the font loads, and the fallback stack is
+ * metric-close so the layout barely shifts when Aspekta arrives.
+ * Aspekta is (c) Ivo Dolenc, SIL Open Font License 1.1 (fonts/aspekta/OFL.txt).
+ */
+@font-face { font-family: "Aspekta"; src: url("Aspekta-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("Aspekta-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("Aspekta-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("Aspekta-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --font-brand: "Aspekta", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+/* Squarespace sets type through its own variables; override the families, keep its size scale. */
+body,
+.sqs-block-content p,
+.sqs-block-content li,
+.header-nav-item a,
+.header-menu-nav-item a,
+.sqs-button-element--primary,
+.sqs-button-element--secondary,
+.sqs-button-element--tertiary,
+.form-wrapper input,
+.form-wrapper textarea,
+.form-wrapper button {
+  font-family: var(--font-brand) !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-brand) !important;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+h1 { font-weight: 700; letter-spacing: -0.025em; }
+
+/* ---- sites/northfold-studio/site.css ---- */
+/*
+ * Northfold Studio: the full Custom CSS panel, in paste order.
+ * Generated from the kit: build with `node scripts/build.mjs northfold-studio`, which joins
+ * this file's tokens with the shared css/ modules into dist/northfold-studio.css.
+ */
+:root {
+  --brand-bg: #F4F0EA;
+  --brand-surface: #FBF9F6;
+  --brand-ink: #1F1D1A;
+  --brand-muted: #6B645C;
+  --brand-accent: #8A5A3C;
+  --brand-on-accent: #FFFFFF;
+  --brand-tint: #EFE5DB;
+  --brand-line: #DED5CA;
+  --brand-radius: 4px;
+}
+
+/* Site-specific touches */
+
+/* Text wordmark in the header: "NORTHFOLD" with STUDIO set smaller underneath. */
+.header-title-text a {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase;
+}
+
+/* Hero: a soft gradient from the bottom keeps white text legible on any photo. */
+.page-section.has-background:first-of-type .section-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 16, 12, .55), rgba(20, 16, 12, 0) 60%);
+  pointer-events: none;
+}
+
+/* Testimonials: a hairline rule and generous quote marks. */
+.sqs-block-quote blockquote {
+  border-left: 1px solid var(--brand-line);
+  padding-left: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* The demo notice in the announcement bar stays readable and calm. */
+.sqs-announcement-bar {
+  background: var(--brand-ink) !important;
+}
+.sqs-announcement-bar-text-inner {
+  color: #F4F0EA !important;
+  font-size: .85rem !important;
+  letter-spacing: .02em;
+}
+
+/* ---- navigation.css ---- */
+/*
+ * Navigation for Squarespace 7.1: a calm dropdown for folders (e.g. the portfolio galleries
+ * moved under About), a highlighted "Book" call to action, and a mobile menu that matches.
+ *
+ * Structure is built in Pages, not in code: create a Folder named "About", drag the About page
+ * and each gallery into it, and add a Link item for external destinations (e.g. Shop Prints).
+ * The last item in the main navigation becomes the call-to-action button when it is a link to
+ * the booking page; Squarespace's own header button can do the same if the template has one.
+ */
+
+/* Desktop dropdown panel */
+.header-nav-folder-content {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+  padding: .5rem 0 !important;
+  min-width: 220px;
+}
+
+.header-nav-folder-item a {
+  display: block;
+  padding: .55rem 1.1rem !important;
+  color: var(--brand-ink) !important;
+  font-size: .95rem;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.header-nav-folder-item a:hover,
+.header-nav-folder-item--active a {
+  background: var(--brand-tint);
+  color: var(--brand-accent) !important;
+}
+
+/* Active top-level page: an underline, not a colour change, so it reads on any background. */
+.header-nav-item--active > a,
+.header-nav-item--active > .header-nav-folder-title {
+  background-image: none !important;
+  text-decoration: underline;
+  text-underline-offset: .45em;
+  text-decoration-thickness: 1px;
+}
+
+/* Keyboard users see where they are. */
+.header-nav-item a:focus-visible,
+.header-nav-folder-item a:focus-visible,
+.header-menu-nav-item a:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile menu */
+.header-menu {
+  background: var(--brand-bg) !important;
+}
+
+.header-menu-nav-item a {
+  font-size: 1.35rem !important;
+  padding: .5rem 0 !important;
+  color: var(--brand-ink) !important;
+}
+
+.header-menu-nav-folder-content .header-menu-nav-item a {
+  font-size: 1.1rem !important;
+}
+
+/* Header call-to-action button */
+.header-actions-action--cta .btn,
+.header-menu-cta .btn {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* ---- cards-and-sections.css ---- */
+/*
+ * Service cards and section rhythm, built on Squarespace's own List section ("Cards" layout)
+ * so the owner edits titles, prices and buttons in the editor, never in code.
+ *
+ * 7.1 sections can't take a custom class, so the cards are targeted through the List section's
+ * own markup. Everything below applies to every List section on the site; scope it with the
+ * page's id selector (#collection-xxxx, visible in the page source) if one page needs a
+ * different look.
+ */
+
+/* Cards */
+.user-items-list-simple .list-item {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: calc(var(--brand-radius) * 2);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.user-items-list-simple .list-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
+}
+
+.user-items-list-simple .list-item-content {
+  padding: 1.5rem 1.5rem 1.75rem !important;
+}
+
+.user-items-list-simple .list-item-content__title {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink) !important;
+}
+
+/* Prices are written on their own line in the description, starting with the amount;
+   a <strong> around it in the editor (Ctrl/Cmd+B) turns it into the price tag. */
+.user-items-list-simple .list-item-content__description strong {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-accent);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.user-items-list-simple .list-item-content__button {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* Buttons site-wide follow the brand. */
+.sqs-button-element--primary {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+.sqs-button-element--secondary {
+  background: transparent !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-ink) !important;
+  border-radius: var(--brand-radius) !important;
+}
+
+/* Eyebrow labels: write a short line in a paragraph and format it as "Paragraph 3". */
+.sqsrte-small,
+p.sqsrte-small {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .78rem !important;
+  color: var(--brand-accent) !important;
+  font-weight: 600;
+}
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .user-items-list-simple .list-item { transition: none; }
+  .user-items-list-simple .list-item:hover { transform: none; }
+}
+
+/* ---- mailerlite-forms.css ---- */
+/*
+ * MailerLite embedded forms, styled to the site instead of MailerLite's default card.
+ *
+ * Put each form's HTML embed (MailerLite > Forms > Embedded form > HTML code) in a Squarespace
+ * Code Block, wrapped in <div class="ml-embed"> ... </div>. Add "ml-embed--inline" for the
+ * one-line footer version (email + button side by side on wide screens).
+ *
+ * MailerLite ships its own <style> keyed on #mlb2-NNNNNN, so every rule here is scoped under
+ * .ml-embed to win on specificity without fighting each property one by one.
+ * Colours come from the site's tokens (--brand-*), set in each site's site.css.
+ */
+.ml-embed .ml-form-embedContainer,
+.ml-embed .ml-form-embedWrapper {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.ml-embed .ml-form-embedBody,
+.ml-embed .ml-form-successBody {
+  padding: 0 !important;
+}
+
+.ml-embed .ml-form-embedContent h4,
+.ml-embed .ml-form-successContent h4 {
+  font-family: var(--font-brand) !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  color: var(--brand-ink) !important;
+  margin: 0 0 .4rem !important;
+}
+
+.ml-embed .ml-form-embedContent p,
+.ml-embed .ml-form-successContent p {
+  font-family: var(--font-brand) !important;
+  color: var(--brand-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.55 !important;
+}
+
+.ml-embed .ml-form-fieldRow input {
+  font-family: var(--font-brand) !important;
+  font-size: 1rem !important;
+  color: var(--brand-ink) !important;
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  padding: .85rem 1rem !important;
+  height: auto !important;
+}
+
+.ml-embed .ml-form-fieldRow input:focus {
+  outline: 2px solid var(--brand-accent) !important;
+  outline-offset: 2px;
+  border-color: var(--brand-accent) !important;
+}
+
+.ml-embed .ml-form-embedSubmit button.primary {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  letter-spacing: .01em;
+  color: var(--brand-on-accent) !important;
+  background: var(--brand-accent) !important;
+  border: 0 !important;
+  border-radius: var(--brand-radius) !important;
+  padding: .9rem 1.4rem !important;
+  height: auto !important;
+  transition: filter .15s ease;
+}
+
+.ml-embed .ml-form-embedSubmit button.primary:hover { filter: brightness(.92); }
+
+/* The privacy line MailerLite adds under the button. */
+.ml-embed .ml-form-embedPermissions p,
+.ml-embed .ml-form-checkboxRow label p {
+  font-size: .8rem !important;
+  color: var(--brand-muted) !important;
+}
+
+/* Inline variant: email and button on one row from tablet width up. */
+@media (min-width: 768px) {
+  .ml-embed--inline .ml-block-form {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    gap: .6rem;
+    align-items: end;
+  }
+  .ml-embed--inline .ml-form-formContent,
+  .ml-embed--inline .ml-form-embedSubmit { margin: 0 !important; }
+}
+
+/* ---- embeds.css ---- */
+/*
+ * Third-party embeds placed in Code Blocks: booking widgets (TidyCal, Calendly, Acuity)
+ * and anything else that arrives as an iframe. Wrap the embed in <div class="embed-frame">.
+ */
+.embed-frame {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-line);
+  border-radius: calc(var(--brand-radius) * 2);
+  padding: clamp(.5rem, 2vw, 1.25rem);
+}
+
+.embed-frame iframe {
+  display: block;
+  width: 100% !important;
+  min-height: 680px;
+  border: 0;
+  border-radius: var(--brand-radius);
+}
+
+@media (max-width: 767px) {
+  .embed-frame iframe { min-height: 820px; } /* booking calendars stack taller on phones */
+}
+
+/* A short line under a booking widget, e.g. timezone or cancellation note. */
+.embed-note {
+  margin-top: .75rem;
+  font-size: .85rem;
+  color: var(--brand-muted);
+}

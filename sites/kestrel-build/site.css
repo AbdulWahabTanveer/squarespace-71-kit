@@ -1,0 +1,85 @@
+/*
+ * Kestrel Build & Renovation: the full Custom CSS panel.
+ * Build with `node scripts/build.mjs kestrel-build` (no custom font: this site uses Site Styles fonts).
+ */
+:root {
+  --font-brand: inherit; /* fonts come from Site Styles */
+  --brand-bg: #F7F7F5;
+  --brand-surface: #FFFFFF;
+  --brand-ink: #15202B;
+  --brand-muted: #5B6B78;
+  --brand-accent: #E2A13B;
+  --brand-on-accent: #15202B;
+  --brand-link: #9A5B00;
+  --brand-tint: #FBF1E1;
+  --brand-line: #E3E6E8;
+  --brand-radius: 6px;
+}
+
+/* Wordmark with an amber bar before it. */
+.header-title-text a {
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+.header-title-text a::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: 1.1em;
+  margin-right: .45em;
+  vertical-align: -0.15em;
+  background: var(--brand-accent);
+  border-radius: 2px;
+}
+
+/* Body links: darker amber that passes contrast on light backgrounds. */
+.sqs-block-html a:not(.sqs-block-button-element) {
+  color: var(--brand-link) !important;
+  text-underline-offset: .2em;
+}
+
+/* Filter buttons above the projects: small outlined pills. */
+.sqs-block-button.sqs-button-element--tertiary,
+.sqs-button-element--tertiary {
+  background: transparent !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 999px !important;
+  padding: .55em 1.1em !important;
+  font-size: .9rem !important;
+}
+.sqs-button-element--tertiary:hover {
+  border-color: var(--brand-ink) !important;
+}
+
+/* Process steps are numbered in their titles ("01 Visit"), not with a CSS counter: List sections
+   can't be told apart in 7.1, so a counter would number the service cards too. */
+
+/* Before-and-after slideshows: captions on a solid strip, readable over any photo. */
+.sqs-gallery-block-slideshow .meta {
+  background: rgba(21, 32, 43, .85) !important;
+  color: #fff !important;
+}
+
+/* Form: roomy inputs and a clear required marker. */
+.form-wrapper .field-element {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  background: var(--brand-surface) !important;
+  padding: .85rem 1rem !important;
+}
+.form-wrapper .field-element:focus {
+  outline: 2px solid var(--brand-accent) !important;
+  outline-offset: 2px;
+}
+.form-wrapper .required { color: var(--brand-link) !important; }
+.form-wrapper .form-button-wrapper button {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 700 !important;
+}
+
+.sqs-announcement-bar { background: var(--brand-ink) !important; }
+.sqs-announcement-bar-text-inner { color: #fff !important; font-size: .85rem !important; }

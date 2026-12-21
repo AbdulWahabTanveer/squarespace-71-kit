@@ -1,0 +1,85 @@
+/*
+ * Service cards and section rhythm, built on Squarespace's own List section ("Cards" layout)
+ * so the owner edits titles, prices and buttons in the editor, never in code.
+ *
+ * 7.1 sections can't take a custom class, so the cards are targeted through the List section's
+ * own markup. Everything below applies to every List section on the site; scope it with the
+ * page's id selector (#collection-xxxx, visible in the page source) if one page needs a
+ * different look.
+ */
+
+/* Cards */
+.user-items-list-simple .list-item {
+  background: var(--brand-surface) !important;
+  border: 1px solid var(--brand-line);
+  border-radius: calc(var(--brand-radius) * 2);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.user-items-list-simple .list-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
+}
+
+.user-items-list-simple .list-item-content {
+  padding: 1.5rem 1.5rem 1.75rem !important;
+}
+
+.user-items-list-simple .list-item-content__title {
+  font-family: var(--font-brand) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink) !important;
+}
+
+/* Prices are written on their own line in the description, starting with the amount;
+   a <strong> around it in the editor (Ctrl/Cmd+B) turns it into the price tag. */
+.user-items-list-simple .list-item-content__description strong {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-accent);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.user-items-list-simple .list-item-content__button {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* Buttons site-wide follow the brand. */
+.sqs-button-element--primary {
+  background: var(--brand-accent) !important;
+  color: var(--brand-on-accent) !important;
+  border-radius: var(--brand-radius) !important;
+  font-weight: 600 !important;
+}
+
+.sqs-button-element--secondary {
+  background: transparent !important;
+  color: var(--brand-ink) !important;
+  border: 1px solid var(--brand-ink) !important;
+  border-radius: var(--brand-radius) !important;
+}
+
+/* Eyebrow labels: write a short line in a paragraph and format it as "Paragraph 3". */
+.sqsrte-small,
+p.sqsrte-small {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .78rem !important;
+  color: var(--brand-accent) !important;
+  font-weight: 600;
+}
+
+/* Respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .user-items-list-simple .list-item { transition: none; }
+  .user-items-list-simple .list-item:hover { transform: none; }
+}
