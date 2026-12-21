@@ -11,6 +11,7 @@
   --brand-ink: #15202B;
   --brand-muted: #5B6B78;
   --brand-accent: #E2A13B;
+  --brand-accent-text: #9A5B00; /* amber is for fills only: as text on light backgrounds it reads at about 2:1 */
   --brand-on-accent: #15202B;
   --brand-link: #9A5B00;
   --brand-tint: #FBF1E1;
@@ -41,6 +42,16 @@
   color: var(--brand-link) !important;
   text-underline-offset: .2em;
 }
+/* On the dark section themes the dark amber disappears into navy: links there use the light amber,
+   which reads at about 5.7:1 on #253551. */
+[data-section-theme="bright"] .sqs-block-html a:not(.sqs-block-button-element),
+[data-section-theme="bright-inverse"] .sqs-block-html a:not(.sqs-block-button-element),
+[data-section-theme="dark"] .sqs-block-html a:not(.sqs-block-button-element),
+[data-section-theme="dark-bold"] .sqs-block-html a:not(.sqs-block-button-element),
+[data-section-theme="black"] .sqs-block-html a:not(.sqs-block-button-element),
+[data-section-theme="black-bold"] .sqs-block-html a:not(.sqs-block-button-element) {
+  color: var(--brand-accent) !important;
+}
 
 /* Filter buttons above the projects: small outlined pills. */
 .sqs-block-button.sqs-button-element--tertiary,
@@ -65,13 +76,25 @@
   color: #fff !important;
 }
 
-/* Form: roomy inputs and a clear required marker. */
+/* Form: roomy inputs and a clear required marker. The current form block renders its fields with
+   generated class names, so they are matched by element inside .react-form-contents; .field-element
+   covers forms built before that change. Plain selector lists on purpose: the Custom CSS panel's
+   LESS compiler rejects :not() inside :is() with a "syntax error" and then drops the whole stylesheet. */
+.form-wrapper .react-form-contents input[type="text"],
+.form-wrapper .react-form-contents input[type="email"],
+.form-wrapper .react-form-contents input[type="tel"],
+.form-wrapper .react-form-contents input[type="number"],
+.form-wrapper .react-form-contents select,
+.form-wrapper .react-form-contents textarea,
 .form-wrapper .field-element {
   border: 1px solid var(--brand-line) !important;
   border-radius: var(--brand-radius) !important;
   background: var(--brand-surface) !important;
   padding: .85rem 1rem !important;
 }
+.form-wrapper .react-form-contents input:focus,
+.form-wrapper .react-form-contents select:focus,
+.form-wrapper .react-form-contents textarea:focus,
 .form-wrapper .field-element:focus {
   outline: 2px solid var(--brand-accent) !important;
   outline-offset: 2px;
@@ -119,7 +142,7 @@
 .header-nav-folder-item a:hover,
 .header-nav-folder-item--active a {
   background: var(--brand-tint);
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
 }
 
 /* Active top-level page: an underline, not a colour change, so it reads on any background. */
@@ -183,6 +206,11 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
+/* Cards in a row share one height, even when one description is a line shorter. */
+.user-items-list-simple {
+  align-items: stretch !important;
+}
+
 .user-items-list-simple .list-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
@@ -207,7 +235,7 @@
   padding: .2rem .6rem;
   border-radius: 999px;
   background: var(--brand-tint);
-  color: var(--brand-accent);
+  color: var(--brand-accent-text);
   font-weight: 600;
   font-size: .9rem;
 }
@@ -240,7 +268,7 @@ p.sqsrte-small {
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: .78rem !important;
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
   font-weight: 600;
 }
 

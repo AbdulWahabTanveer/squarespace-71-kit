@@ -7,7 +7,7 @@ It comes with **two demo sites** built from it. Both businesses are fictional, a
 | Demo | What it shows | Live demo |
 |---|---|---|
 | **Northfold Studio**: a photographer moving into creative consulting | Service-led homepage refresh, a $297 consultation booked through **TidyCal**, free-guide and newsletter forms through **MailerLite**, seven galleries moved under *About* without changing their URLs, an external print store link, the **Aspekta** custom font, and 301 redirects for renamed pages | Built on a Squarespace trial, private for now: screenshots below |
-| **Kestrel Build & Renovation**: a contractor site that brings in quotes | Projects you can filter by type with no script (Blog categories), before-and-after galleries, a quote form that collects what an estimator needs, JSON-LD `GeneralContractor` data, and service pages built from one reusable layout | *link added at launch* |
+| **Kestrel Build & Renovation**: a contractor site that brings in quotes | Service cards with "From $…" price tags, a recent-projects grid you can filter by type with no script (Blog categories and a Summary block), a quote form that collects what an estimator needs, and JSON-LD `GeneralContractor` data | Built on a Squarespace trial, private for now: screenshots below |
 
 ### Northfold Studio, built from the kit
 
@@ -26,12 +26,29 @@ What's on the site:
 - **Contact**: a trimmed Squarespace form.
 - **URL mappings**: `/investment`, `/pricing`, `/book` and `/booking` redirect 301 to `/services`.
 
+### Kestrel Build & Renovation, built from the kit
+
+| | |
+|---|---|
+| ![Home page hero](docs/screenshots/kestrel-home.jpg) | ![Service cards with price tags and quote buttons](docs/screenshots/kestrel-services.jpg) |
+| Home: the hero, with the amber wordmark bar from the kit | Services: a native List section; each price is bold text in the card, which the kit turns into a tag |
+| ![Recent projects grid with category filter links](docs/screenshots/kestrel-recent-projects.jpg) | ![Quote form with project type, budget band and timeline](docs/screenshots/kestrel-quote-form.jpg) |
+| Recent projects: a Summary block of the Projects blog; the links filter it by category (`/projects?category=Kitchens`) | Get a quote: a native form block, restyled by the kit, that asks for project type, budget band, timeline and postcode |
+
+What's on the site:
+- **Home**: hero, a short intro on the one-project-manager promise, four service cards (Kitchens, Bathrooms, Extensions, Whole-home) each with a quote button, recent projects with category filters, and the four-step process.
+- **Projects**: a Blog with four sample projects, each marked as a demo, with its scope, time on site and budget band, and a category for filtering.
+- **About**: the company story and a link to the quote page.
+- **Get a quote** (`/quote`): name, email, phone, project type, budget band, timeline, postcode and a description; the thank-you message says it is a demo.
+- **Code Injection**: `GeneralContractor` structured data from [`sites/kestrel-build/schema.jsonld`](sites/kestrel-build/schema.jsonld).
+- Not built yet from [`pages.md`](sites/kestrel-build/pages.md): per-service pages, before-and-after galleries and testimonials.
+
 ## Why build it this way
 
 - **The owner can still edit everything.** Prices, cards, testimonials and projects are native blocks with text in them. The CSS styles Squarespace's own markup instead of replacing blocks with custom HTML, so nothing breaks the first time the owner edits a page.
 - **One set of tokens per site.** Each site defines about ten `--brand-*` variables. The shared modules read only those, so a new site is a new token block, not a fork of the CSS.
 - **Integrations look like the site.** MailerLite and booking embeds are wrapped in a class and styled with scoped rules, instead of shipping with their default cards.
-- **It compiles in Squarespace's LESS step.** Custom CSS goes through a LESS compiler before it's served, and one rule it can't handle breaks the whole file without any visible warning in the editor. Opening the compiled `custom.css` shows the error. Arithmetic on custom properties (`calc(var(--x) * 2)`) is one such rule, so the kit uses fixed tokens like `--brand-radius-lg` instead, and a test blocks the pattern. LESS also divides slashes it can read as numbers, so `grid-column: 1 / -1` is served as `-1`; the kit writes `grid-column-start` and `grid-column-end`, and a test blocks that too.
+- **It compiles in Squarespace's LESS step.** Custom CSS goes through a LESS compiler before it's served, and one rule it can't handle breaks the whole file without any visible warning in the editor. Opening the compiled `custom.css` shows the error. Arithmetic on custom properties (`calc(var(--x) * 2)`) is one such rule, so the kit uses fixed tokens like `--brand-radius-lg` instead, and a test blocks the pattern. LESS also divides slashes it can read as numbers, so `grid-column: 1 / -1` is served as `-1`; the kit writes `grid-column-start` and `grid-column-end`, and a test blocks that too. It also rejects `:not()` inside `:is()` (the editor shows "Syntax error" and the whole stylesheet stops applying), so those selectors are written out as plain lists, with a third test.
 - **It outranks MailerLite's own form styles.** MailerLite injects rules keyed on the form's ID with `!important`, which beat any class selector. The form rules open with `:is(.ml-form-embedContainer, #ml-kit)`, which carries an ID's weight while matching by class, so the site's fonts and colours win for any form without per-form edits.
 - **SEO survives the refresh.** In 7.1, moving a page into a folder changes the navigation, not the page's URL. So galleries keep their rankings, and redirects are only written for pages that were really renamed.
 
@@ -69,4 +86,4 @@ test/                     node:test checks for the build, tokens, redirects and 
 
 ## Credits and licence
 
-Code and docs are MIT licensed, © Abdul Wahab Tanveer. The **Aspekta** typeface is © Ivo Dolenc, used under the SIL Open Font License 1.1 ([fonts/aspekta/OFL.txt](fonts/aspekta/OFL.txt)). Demo photography comes from the Squarespace template and its built-in Unsplash library. Squarespace, MailerLite, TidyCal and Pixieset are trademarks of their owners. This project isn't affiliated with any of them.
+Code and docs are MIT licensed, © Abdul Wahab Tanveer. The **Aspekta** typeface is © Ivo Dolenc, used under the SIL Open Font License 1.1 ([fonts/aspekta/OFL.txt](fonts/aspekta/OFL.txt)). Northfold's demo photography comes from the Squarespace template and its built-in Unsplash library; Kestrel's comes from the image library Squarespace's Blueprint site builder provides. Squarespace, MailerLite, TidyCal and Pixieset are trademarks of their owners. This project isn't affiliated with any of them.

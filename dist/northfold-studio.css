@@ -56,6 +56,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
   --brand-ink: #1F1D1A;
   --brand-muted: #6B645C;
   --brand-accent: #8A5A3C;
+  --brand-accent-text: #8A5A3C;
   --brand-on-accent: #FFFFFF;
   --brand-tint: #EFE5DB;
   --brand-line: #DED5CA;
@@ -132,7 +133,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
 .header-nav-folder-item a:hover,
 .header-nav-folder-item--active a {
   background: var(--brand-tint);
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
 }
 
 /* Active top-level page: an underline, not a colour change, so it reads on any background. */
@@ -196,6 +197,11 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
+/* Cards in a row share one height, even when one description is a line shorter. */
+.user-items-list-simple {
+  align-items: stretch !important;
+}
+
 .user-items-list-simple .list-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
@@ -220,7 +226,7 @@ h1 { font-weight: 700; letter-spacing: -0.025em; }
   padding: .2rem .6rem;
   border-radius: 999px;
   background: var(--brand-tint);
-  color: var(--brand-accent);
+  color: var(--brand-accent-text);
   font-weight: 600;
   font-size: .9rem;
 }
@@ -253,7 +259,7 @@ p.sqsrte-small {
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: .78rem !important;
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
   font-weight: 600;
 }
 

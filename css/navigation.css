@@ -29,7 +29,7 @@
 .header-nav-folder-item a:hover,
 .header-nav-folder-item--active a {
   background: var(--brand-tint);
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
 }
 
 /* Active top-level page: an underline, not a colour change, so it reads on any background. */

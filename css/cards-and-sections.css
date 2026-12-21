@@ -17,6 +17,11 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
+/* Cards in a row share one height, even when one description is a line shorter. */
+.user-items-list-simple {
+  align-items: stretch !important;
+}
+
 .user-items-list-simple .list-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, .07);
@@ -41,7 +46,7 @@
   padding: .2rem .6rem;
   border-radius: 999px;
   background: var(--brand-tint);
-  color: var(--brand-accent);
+  color: var(--brand-accent-text);
   font-weight: 600;
   font-size: .9rem;
 }
@@ -74,7 +79,7 @@ p.sqsrte-small {
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: .78rem !important;
-  color: var(--brand-accent) !important;
+  color: var(--brand-accent-text) !important;
   font-weight: 600;
 }
 

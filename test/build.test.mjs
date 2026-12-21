@@ -74,3 +74,10 @@ test('no slash in grid placement: Squarespace\'s LESS step divides it (1 / -1 be
     assert.doesNotMatch(css, /grid-(?:column|row|area)\s*:[^;}]*\//, `${site}: use grid-column-start/-end instead`);
   }
 });
+
+test('no :not() inside :is(): the LESS step reports a syntax error and the whole panel stops applying', () => {
+  for (const site of Object.keys(SITES)) {
+    const css = build(site).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(css, /:is\([^{]*:not\(/, `${site}: write the selectors out as a plain list`);
+  }
+});

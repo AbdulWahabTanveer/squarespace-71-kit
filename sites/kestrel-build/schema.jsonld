@@ -10,7 +10,7 @@
   "@type": "GeneralContractor",
   "name": "Kestrel Build & Renovation (demo)",
   "description": "Demo site for a fictional renovation company: kitchens, bathrooms, extensions and whole-home renovations.",
-  "url": "https://kestrel-build-demo.squarespace.com/",
+  "url": "https://crane-piano-hzgz.squarespace.com/",
   "areaServed": { "@type": "GeoCircle", "geoRadius": "48280" },
   "priceRange": "$$",
   "hasOfferCatalog": {
