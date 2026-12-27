@@ -1,14 +1,7 @@
 /*
- * Aspekta as a custom web font on Squarespace 7.1
- *
- * 1. Design > Custom CSS > Manage custom files: upload the four .woff2 files from fonts/aspekta/.
- * 2. Paste this block at the top of Custom CSS.
- * 3. Click into each url() below and pick the matching uploaded file: Squarespace swaps in
- *    its own static URL (https://static1.squarespace.com/static/.../Aspekta-400.woff2).
- *
- * font-display: swap keeps text visible while the font loads, and the fallback stack is
- * metric-close so the layout barely shifts when Aspekta arrives.
- * Aspekta is (c) Ivo Dolenc, SIL Open Font License 1.1 (fonts/aspekta/OFL.txt).
+ * Upload the .woff2 files from fonts/aspekta under Design > Custom CSS > Manage custom files. The build swaps the
+ * file names below for the addresses in the site's font-urls.json.
+ * Aspekta is (c) Ivo Dolenc, SIL Open Font License 1.1.
  */
 @font-face { font-family: "Aspekta"; src: url("Aspekta-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Aspekta"; src: url("Aspekta-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -19,7 +12,7 @@
   --font-brand: "Aspekta", "Helvetica Neue", Arial, system-ui, sans-serif;
 }
 
-/* Squarespace sets type through its own variables; override the families, keep its size scale. */
+/* Only the family changes. Sizes stay with Site Styles. */
 body,
 .sqs-block-content p,
 .sqs-block-content li,

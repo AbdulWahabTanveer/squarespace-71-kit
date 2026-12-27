@@ -2,7 +2,7 @@
   "name": "squarespace-71-kit",
   "version": "1.0.0",
   "private": true,
-  "description": "Squarespace 7.1 build kit: custom font loading, styled MailerLite forms, booking embeds, navigation, cards and redirects, with two documented demo sites.",
+  "description": "Reusable CSS for Squarespace 7.1 sites, with two demo sites",
   "type": "module",
   "license": "MIT",
   "scripts": {

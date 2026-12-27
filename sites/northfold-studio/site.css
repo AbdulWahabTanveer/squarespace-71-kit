@@ -1,8 +1,3 @@
-/*
- * Northfold Studio: the full Custom CSS panel, in paste order.
- * Generated from the kit: build with "node scripts/build.mjs northfold-studio", which joins
- * this file's tokens with the shared css/ modules into dist/northfold-studio.css.
- */
 :root {
   --brand-bg: #F4F0EA;
   --brand-surface: #FBF9F6;
@@ -17,9 +12,6 @@
   --brand-radius-lg: 8px;
 }
 
-/* Site-specific touches */
-
-/* Text wordmark in the header: "NORTHFOLD" with STUDIO set smaller underneath. */
 .header-title-text a {
   font-family: var(--font-brand) !important;
   font-weight: 600 !important;
@@ -27,7 +19,7 @@
   text-transform: uppercase;
 }
 
-/* Hero: a soft gradient from the bottom keeps white text legible on any photo. */
+/* Keeps the white hero text readable on any photo. */
 .page-section.has-background:first-of-type .section-background::after {
   content: "";
   position: absolute;
@@ -36,7 +28,6 @@
   pointer-events: none;
 }
 
-/* Testimonials: a hairline rule and generous quote marks. */
 .sqs-block-quote blockquote {
   border-left: 1px solid var(--brand-line);
   padding-left: 1.25rem;
@@ -44,7 +35,6 @@
   line-height: 1.5;
 }
 
-/* The demo notice in the announcement bar stays readable and calm. */
 .sqs-announcement-bar {
   background: var(--brand-ink) !important;
 }

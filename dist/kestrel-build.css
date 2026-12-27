@@ -1,9 +1,4 @@
-/* kestrel-build: built by scripts/build.mjs from the squarespace-71-kit. Paste all of it into Design > Custom CSS. */
 /* ---- sites/kestrel-build/site.css ---- */
-/*
- * Kestrel Build & Renovation: the full Custom CSS panel.
- * Build with "node scripts/build.mjs kestrel-build" (no custom font: this site uses Site Styles fonts).
- */
 :root {
   --font-brand: inherit; /* fonts come from Site Styles */
   --brand-bg: #F7F7F5;
@@ -11,7 +6,7 @@
   --brand-ink: #15202B;
   --brand-muted: #5B6B78;
   --brand-accent: #E2A13B;
-  --brand-accent-text: #9A5B00; /* amber is for fills only: as text on light backgrounds it reads at about 2:1 */
+  --brand-accent-text: #9A5B00; /* the amber itself is only about 2:1 as text on a light background */
   --brand-on-accent: #15202B;
   --brand-link: #9A5B00;
   --brand-tint: #FBF1E1;
@@ -20,7 +15,6 @@
   --brand-radius-lg: 12px;
 }
 
-/* Wordmark with an amber bar before it. */
 .header-title-text a {
   font-weight: 800 !important;
   letter-spacing: .08em !important;
@@ -37,13 +31,11 @@
   border-radius: 2px;
 }
 
-/* Body links: darker amber that passes contrast on light backgrounds. */
 .sqs-block-html a:not(.sqs-block-button-element) {
   color: var(--brand-link) !important;
   text-underline-offset: .2em;
 }
-/* On the dark section themes the dark amber disappears into navy: links there use the light amber,
-   which reads at about 5.7:1 on #253551. */
+/* The dark amber disappears on the dark section themes. */
 [data-section-theme="bright"] .sqs-block-html a:not(.sqs-block-button-element),
 [data-section-theme="bright-inverse"] .sqs-block-html a:not(.sqs-block-button-element),
 [data-section-theme="dark"] .sqs-block-html a:not(.sqs-block-button-element),
@@ -53,7 +45,7 @@
   color: var(--brand-accent) !important;
 }
 
-/* Filter buttons above the projects: small outlined pills. */
+/* The project filters */
 .sqs-block-button.sqs-button-element--tertiary,
 .sqs-button-element--tertiary {
   background: transparent !important;
@@ -67,19 +59,15 @@
   border-color: var(--brand-ink) !important;
 }
 
-/* Process steps are numbered in their titles ("01 Visit"), not with a CSS counter: List sections
-   can't be told apart in 7.1, so a counter would number the service cards too. */
-
-/* Before-and-after slideshows: captions on a solid strip, readable over any photo. */
+/* Captions on slideshows */
 .sqs-gallery-block-slideshow .meta {
   background: rgba(21, 32, 43, .85) !important;
   color: #fff !important;
 }
 
-/* Form: roomy inputs and a clear required marker. The current form block renders its fields with
-   generated class names, so they are matched by element inside .react-form-contents; .field-element
-   covers forms built before that change. Plain selector lists on purpose: the Custom CSS panel's
-   LESS compiler rejects :not() inside :is() with a "syntax error" and then drops the whole stylesheet. */
+/* The current form block has generated class names, so its fields are matched by element.
+   .field-element is for older form blocks. Don't shorten this list with :is() and :not():
+   Squarespace's LESS step rejects that and drops the whole stylesheet. */
 .form-wrapper .react-form-contents input[type="text"],
 .form-wrapper .react-form-contents input[type="email"],
 .form-wrapper .react-form-contents input[type="tel"],
@@ -110,18 +98,8 @@
 .sqs-announcement-bar { background: var(--brand-ink) !important; }
 .sqs-announcement-bar-text-inner { color: #fff !important; font-size: .85rem !important; }
 
-/* ---- navigation.css ---- */
-/*
- * Navigation for Squarespace 7.1: a calm dropdown for folders (e.g. the portfolio galleries
- * moved under About), a highlighted "Book" call to action, and a mobile menu that matches.
- *
- * Structure is built in Pages, not in code: create a Folder named "About", drag the About page
- * and each gallery into it, and add a Link item for external destinations (e.g. Shop Prints).
- * The last item in the main navigation becomes the call-to-action button when it is a link to
- * the booking page; Squarespace's own header button can do the same if the template has one.
- */
-
-/* Desktop dropdown panel */
+/* ---- css/navigation.css ---- */
+/* Folder dropdown */
 .header-nav-folder-content {
   background: var(--brand-surface) !important;
   border: 1px solid var(--brand-line);
@@ -145,7 +123,7 @@
   color: var(--brand-accent-text) !important;
 }
 
-/* Active top-level page: an underline, not a colour change, so it reads on any background. */
+/* The current page gets an underline, which shows on any header colour. */
 .header-nav-item--active > a,
 .header-nav-item--active > .header-nav-folder-title {
   background-image: none !important;
@@ -154,7 +132,6 @@
   text-decoration-thickness: 1px;
 }
 
-/* Keyboard users see where they are. */
 .header-nav-item a:focus-visible,
 .header-nav-folder-item a:focus-visible,
 .header-menu-nav-item a:focus-visible {
@@ -177,7 +154,7 @@
   font-size: 1.1rem !important;
 }
 
-/* Header call-to-action button */
+/* The header button */
 .header-actions-action--cta .btn,
 .header-menu-cta .btn {
   background: var(--brand-accent) !important;
@@ -186,18 +163,11 @@
   font-weight: 600 !important;
 }
 
-/* ---- cards-and-sections.css ---- */
+/* ---- css/cards-and-sections.css ---- */
 /*
- * Service cards and section rhythm, built on Squarespace's own List section ("Cards" layout)
- * so the owner edits titles, prices and buttons in the editor, never in code.
- *
- * 7.1 sections can't take a custom class, so the cards are targeted through the List section's
- * own markup. Everything below applies to every List section on the site; scope it with the
- * page's id selector (#collection-xxxx, visible in the page source) if one page needs a
- * different look.
+ * 7.1 sections can't take a class, so this hits every List section on the site. If one page needs
+ * another look, scope it with #collection-xxxx from the page source.
  */
-
-/* Cards */
 .user-items-list-simple .list-item {
   background: var(--brand-surface) !important;
   border: 1px solid var(--brand-line);
@@ -206,7 +176,6 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
-/* Cards in a row share one height, even when one description is a line shorter. */
 .user-items-list-simple {
   align-items: stretch !important;
 }
@@ -227,8 +196,7 @@
   color: var(--brand-ink) !important;
 }
 
-/* Prices are written on their own line in the description, starting with the amount;
-   a <strong> around it in the editor (Ctrl/Cmd+B) turns it into the price tag. */
+/* The price tag: bold text in the card's description. */
 .user-items-list-simple .list-item-content__description strong {
   display: inline-block;
   margin-bottom: .35rem;
@@ -247,7 +215,6 @@
   font-weight: 600 !important;
 }
 
-/* Buttons site-wide follow the brand. */
 .sqs-button-element--primary {
   background: var(--brand-accent) !important;
   color: var(--brand-on-accent) !important;
@@ -262,7 +229,7 @@
   border-radius: var(--brand-radius) !important;
 }
 
-/* Eyebrow labels: write a short line in a paragraph and format it as "Paragraph 3". */
+/* Small labels: text formatted as "Paragraph 3". */
 .sqsrte-small,
 p.sqsrte-small {
   text-transform: uppercase;
@@ -272,7 +239,6 @@ p.sqsrte-small {
   font-weight: 600;
 }
 
-/* Respect reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .user-items-list-simple .list-item { transition: none; }
   .user-items-list-simple .list-item:hover { transform: none; }

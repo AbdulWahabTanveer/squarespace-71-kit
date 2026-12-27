@@ -1,15 +1,11 @@
-# Squarespace URL Mappings: Settings > Developer tools > URL mappings (older menus: Settings > Advanced).
-# One rule per line: /old-path -> /new-path 301
-# 301 = permanent, so search engines move the old page's ranking to the new address.
+# Settings > Developer tools > URL mappings
 #
-# The seven galleries need no rules: in 7.1, moving a page into a folder (here, About) changes
-# the navigation only, and each gallery keeps its URL. Only renamed or merged pages are mapped.
+# The galleries moved into the About folder but aren't listed: in 7.1 a page keeps its address
+# when it moves into a folder.
 
-# The old "Investment" and "Pricing" pages were merged into Services.
 /investment -> /services 301
 /pricing -> /services 301
 
-# The old booking form became the consultation section on Services. Targets stay plain paths:
-# a #fragment in a mapping is not reliably kept, and the page opens with booking near the top.
+# Not /services#consultation, because a #fragment isn't reliably kept.
 /book -> /services 301
 /booking -> /services 301

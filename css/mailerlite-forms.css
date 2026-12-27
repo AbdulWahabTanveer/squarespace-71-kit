@@ -1,23 +1,14 @@
 /*
- * MailerLite embedded forms, styled to the site instead of MailerLite's default card.
+ * Put the form's HTML embed in a Code Block inside <div class="ml-embed">. Optional extras:
+ *   ml-embed--inline       email and button on one row
+ *   ml-embed--fields-only  hides the form's own heading and text
+ *   ml-embed--on-dark      light text for a dark section
  *
- * Put each form's HTML embed (MailerLite > Forms > Embedded form > HTML code) in a Squarespace
- * Code Block, wrapped in <div class="ml-embed"> ... </div>. Add "ml-embed--inline" for the
- * one-line footer version (email + button side by side on wide screens). Add
- * "ml-embed--fields-only" when the page already shows the heading and description in its own
- * text blocks, so the form's copy isn't repeated. Add "ml-embed--on-dark" in a dark section
- * (a dark footer, say) so the heading and small print switch to light text.
- *
- * Why the selectors are long: MailerLite injects its own <style> with rules such as
+ * The selectors are long because MailerLite injects rules like this one, after Custom CSS:
  *   #mlb2-NNNNNN.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody
  *     .ml-form-embedSubmit button { background-color: #000 !important; }
- * An ID plus !important beats any class-only rule, and MailerLite's style loads after Custom
- * CSS, so it also wins ties. Each rule below therefore starts with
- *   html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit)
- * :is() takes the weight of its heaviest argument, so the never-used #ml-kit lends the rule
- * one ID's weight while .ml-form-embedContainer does the matching; html body and .ml-embedded
- * then put it ahead of MailerLite's rule. It works for any form ID, so no per-form edits.
- * Colours come from the site's tokens (--brand-*), set in each site's site.css.
+ * :is() takes the weight of its heaviest argument, so #ml-kit (which matches nothing) gives these
+ * rules an ID's weight for any form. "html body" and .ml-embedded then put them ahead.
  */
 html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit),
 html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper {
@@ -98,7 +89,6 @@ html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-
   filter: brightness(.92);
 }
 
-/* The privacy line MailerLite adds under the button. */
 html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions p,
 html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p {
   font-family: var(--font-brand) !important;
@@ -106,7 +96,6 @@ html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-
   color: var(--brand-muted) !important;
 }
 
-/* Inline variant: email and button on one row from tablet width up. */
 @media (min-width: 768px) {
   html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-block-form {
     display: grid !important;
@@ -118,18 +107,16 @@ html body .ml-embed .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-
   html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedSubmit {
     margin: 0 !important;
   }
-  /* Field left, button right on the first row; reCAPTCHA (when MailerLite shows it) below both. */
+  /* reCAPTCHA, when there is one, goes below both. */
   html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-formContent { grid-column: 1; grid-row: 1; }
   html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedSubmit { grid-column: 2; grid-row: 1; }
   html body .ml-embed--inline .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-recaptcha { grid-column-start: 1; grid-column-end: -1; }
 }
 
-/* Fields-only variant: hide the form's own heading and description (the page shows them). */
 html body .ml-embed--fields-only .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent {
   display: none !important;
 }
 
-/* On-dark variant: light heading and copy for a dark section. Fields and button keep their colours. */
 html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent h4,
 html body .ml-embed--on-dark .ml-embedded :is(.ml-form-embedContainer, #ml-kit) .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4 {
   color: var(--brand-surface) !important;

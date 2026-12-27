@@ -1,8 +1,7 @@
 <!--
   Settings > Developer tools > Code injection > Header.
-  Structured data for a local contractor. Demo values: the business is fictional, so there is no
-  street address or phone number here. A real site adds "address", "telephone", "geo" and
-  "openingHoursSpecification", and checks the result in Google's Rich Results Test.
+  The business is fictional, so there's no address or phone number. A real one adds "address",
+  "telephone", "geo" and "openingHoursSpecification".
 -->
 <script type="application/ld+json">
 {

@@ -1,14 +1,4 @@
-/*
- * Navigation for Squarespace 7.1: a calm dropdown for folders (e.g. the portfolio galleries
- * moved under About), a highlighted "Book" call to action, and a mobile menu that matches.
- *
- * Structure is built in Pages, not in code: create a Folder named "About", drag the About page
- * and each gallery into it, and add a Link item for external destinations (e.g. Shop Prints).
- * The last item in the main navigation becomes the call-to-action button when it is a link to
- * the booking page; Squarespace's own header button can do the same if the template has one.
- */
-
-/* Desktop dropdown panel */
+/* Folder dropdown */
 .header-nav-folder-content {
   background: var(--brand-surface) !important;
   border: 1px solid var(--brand-line);
@@ -32,7 +22,7 @@
   color: var(--brand-accent-text) !important;
 }
 
-/* Active top-level page: an underline, not a colour change, so it reads on any background. */
+/* The current page gets an underline, which shows on any header colour. */
 .header-nav-item--active > a,
 .header-nav-item--active > .header-nav-folder-title {
   background-image: none !important;
@@ -41,7 +31,6 @@
   text-decoration-thickness: 1px;
 }
 
-/* Keyboard users see where they are. */
 .header-nav-item a:focus-visible,
 .header-nav-folder-item a:focus-visible,
 .header-menu-nav-item a:focus-visible {
@@ -64,7 +53,7 @@
   font-size: 1.1rem !important;
 }
 
-/* Header call-to-action button */
+/* The header button */
 .header-actions-action--cta .btn,
 .header-menu-cta .btn {
   background: var(--brand-accent) !important;
