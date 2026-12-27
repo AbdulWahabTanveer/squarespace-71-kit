@@ -2,7 +2,7 @@
 
 CSS for Squarespace 7.1 that I can reuse between sites: a custom font, MailerLite forms that look like the rest of the page, booking widgets that fit, folder menus and service cards. Each site has one small file of colours and radii, and a build script joins it with the shared parts into a single stylesheet to paste into **Design > Custom CSS**.
 
-I built two demo sites with it. Both businesses are made up, and the sites say so. They're on Squarespace trials, which aren't public, so here are screenshots.
+I built two sample sites with it. Both businesses are made up, and the sites say so. They're on Squarespace trials, which aren't public, so here are screenshots.
 
 **Northfold Studio**, a photographer moving into consulting. The consultation is booked through TidyCal and the sign-up forms come from MailerLite.
 
